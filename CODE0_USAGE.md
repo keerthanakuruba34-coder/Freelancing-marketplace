@@ -97,16 +97,26 @@
 
 ---
 
-## Activity 5: Responsive React UI & Debugging *(Add Genuine Session)*
+## Activity 5: Responsive React UI, Logging & Error-Handling Debugging Path
 
-- **Development Task:** _[e.g., Creating reusable dashboard components or resolving an integration bug]_
+- **Development Task:** Completing the full-stack architecture documentation plan with frontend organization, responsive CSS breakpoints, mobile navigation, API logging, centralized error handling, and client-side 401 recovery (Code0 task ID: `c37c1e89`, workspace: `Freelancing Marketplace`, run stats: `33s · 3.9k tokens · 5 tools`, provider/agent: Copilot / Code-Zero).
 - **Prompt Given to Code0:**
-  > _[Paste the exact prompt you gave to Code0 here]_
+  > `responsive ui and debugging` *(sent as follow-up inside `Plan Freelancing Marketplace Architecture`).*
 - **Code0 Assistance Received:**
-  - _[Summarize the actual suggestions or generated code received]_
+  - Updated the documentation-only plan to connect the React/Vite UI to its Express/MongoDB API flows across the full request path (pages/components → Axios client → Express route middleware/controllers → Mongoose models → MongoDB).
+  - Added coverage for frontend page/component/context/utils layout, CSS breakpoints, and responsive mobile navigation as implemented.
+  - Added the debugging and error-handling flow: API logging outside tests, async route error forwarding, centralized HTTP/Mongoose/JWT error responses, Axios `401` session cleanup, and developer check commands.
+  - Kept runtime code unchanged, deferred microservices/payments/messaging/auth storage redesign, and recorded 1 tracked plan task awaiting approval:
+    - `[ ] Document frontend and backend architecture [Freelancing Marketplace] (c37c1e89)`
 - **Changes Made After Reviewing Output:**
-  - _[List the specific changes made after review]_
+  - Verified each referenced debugging/UI mechanism directly against this `SkillConnect` checkout:
+    - Responsive CSS breakpoints at `1080px`, `900px` (collapsible sidebar drawer), and `768px` (mobile navbar drawer + single-column grids) in `frontend/src/styles/global.css`.
+    - Request logging via `morgan('dev')` when `NODE_ENV !== 'test'` in `backend/server.js`.
+    - Async error forwarding via `backend/utils/asyncHandler.js` into centralized `errorHandler` (`backend/middleware/errorHandler.js`) handling `CastError`, `ValidationError`, and duplicate-key `11000`.
+    - Client-side `401` interceptor in `frontend/src/api/axios.js` clearing stale `localStorage` tokens and dispatching `skillconnect:unauthorized` handled in `frontend/src/context/AuthContext.jsx`.
+  - Confirmed documented developer checks match `package.json` scripts (`npm run build:frontend` and `node backend/utils/apiTest.js`).
 - **Testing Performed:**
-  - _[Describe browser/responsive checks performed]_
+  - Manual cross-check of `frontend/src/styles/global.css`, `frontend/src/api/axios.js`, `frontend/src/context/AuthContext.jsx`, `backend/server.js`, `backend/utils/asyncHandler.js`, and `backend/middleware/errorHandler.js`.
+  - Verified end-to-end with `npm --prefix frontend run build` (clean Vite build) and browser responsive checks (desktop `1280px` + mobile hamburger collapse at `768px`, zero console errors).
 - **Screenshot / Evidence:**
-  - _[Attach screenshot path]_
+  - _[Save your screenshot of the Code0 panel showing task `c37c1e89` to `docs/screenshots/code0-activity-5.png` and link it here.]_
