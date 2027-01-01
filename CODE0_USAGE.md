@@ -30,23 +30,30 @@
 
 ---
 
-## Activity 2: Backend REST API & Authentication Middleware *(Add Genuine Session)*
+## Activity 2: Backend REST API & Authentication Architecture Planning
 
-- **Development Task:** _[e.g., Implementing JWT auth, bcrypt hashing, and role-based middleware]_
+- **Development Task:** Revising the architecture documentation plan to focus on SkillConnect's Express REST API request pipeline and JWT authentication lifecycle (Code0 task ID: `42f812e6`, workspace: `Freelancing Marketplace`, run stats: `39s · 38k tokens · 7 tools`, provider/agent: Copilot / Code-Zero).
 - **Prompt Given to Code0:**
-  > _[Paste the exact prompt you gave to Code0 here]_
+  > `SkillConnect backend REST API and authentication architecture` *(exact follow-up prompt text can be pasted here if you want the verbatim input archived).*
 - **Code0 Assistance Received:**
-  - _[Summarize the actual suggestions or generated code received]_
+  - Revised the pending documentation-only plan to center on the backend request path (`Express setup & route mounts → route middleware → controllers → Mongoose models → MongoDB`), endpoint groups, and domain responsibilities.
+  - Mapped the auth lifecycle: registration/login, bcrypt password hashing, bearer JWT creation/verification, `protect` / `optionalAuth` / role authorization middleware, active-account checks, and safe user serialization.
+  - Proposed a modest modular-monolith target layout for the REST API and auth domain with an incremental migration path while keeping payments, messaging, service extraction, and auth storage redesign out of scope.
+  - Flagged risks to separate future-state guidance and security recommendations from verified current behavior, with manual verification and undo steps (no repository files edited during planning).
+  - Recorded 1 tracked plan task awaiting approval:
+    - `[ ] Document backend API and authentication architecture [Freelancing Marketplace] (42f812e6)`
 - **Changes Made After Reviewing Output:**
-  - _[List the specific modifications or security checks you added]_
+  - Cross-checked middleware naming against this `SkillConnect` checkout: Code0's plan referenced `protect` (from the `Freelancing Marketplace` workspace), whereas this repository names those exports `authenticate` and `optionalAuth` in `backend/middleware/auth.js` and `authorize` in `backend/middleware/roleCheck.js`.
+  - Confirmed `backend/models/User.js` already enforces bcrypt pre-save hashing (`select: false` on `password` and `toJSON` deletion) and `backend/middleware/auth.js` enforces `isActive` account checks.
 - **Testing Performed:**
-  - _[Describe Postman / curl / automated API tests run]_
+  - Manual cross-check of auth middleware, route mounts, and `User` serialization against `backend/server.js`, `backend/middleware/auth.js`, `backend/middleware/roleCheck.js`, and `backend/models/User.js`.
+  - Backed by the existing automated API suite (`node backend/utils/apiTest.js`) verifying `401` invalid login, `401` missing token, `400` blocked admin self-registration, and `403` role authorization checks (30/30 passed).
 - **Screenshot / Evidence:**
-  - _[Attach screenshot path]_
+  - _[Save your screenshot of the Code0 panel showing task `42f812e6` to `docs/screenshots/code0-activity-2.png` and link it here.]_
 
 ---
 
-## Activity 3: Project CRUD, Search & Filtering Logic
+## Activity 3: Project CRUD, Search & Filtering Logic *(Add Genuine Session)*
 
 - **Development Task:** _[e.g., Building MongoDB query filters for skills, categories, and budget ranges]_
 - **Prompt Given to Code0:**
