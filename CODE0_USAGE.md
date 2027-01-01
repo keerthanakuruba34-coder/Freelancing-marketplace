@@ -79,7 +79,7 @@
 
 - **Development Task:** Expanding the backend documentation plan to cover freelancer proposal submission, client acceptance/rejection transitions, and database-enforced duplicate prevention (Code0 task ID: `0e88d874`, workspace: `Freelancing Marketplace`, run stats: `20s · 4.8k tokens · 4 tools`, provider/agent: Copilot / Code-Zero).
 - **Prompt Given to Code0:**
-  > `SkillConnect backend API architecture: auth, projects, search, and proposals` *(exact follow-up prompt text can be pasted here if you want the verbatim input archived).*
+  > `proposal workflow and duplicate prevention` *(verbatim prompt visible in screenshot below, inside `Plan Freelancing Marketplace Architecture`).*
 - **Code0 Assistance Received:**
   - Extended the pending documentation-only plan to include the proposal lifecycle: freelancer-only submission on open, unflagged projects; client-owned review and status updates; accepting a proposal assigning the project and rejecting competing pending proposals.
   - Highlighted the unique `{ projectId, freelancerId }` MongoDB compound index enforcing one proposal per freelancer/project and returning duplicate-key errors as HTTP `409`.
@@ -93,7 +93,7 @@
   - Manual verification against `backend/models/Proposal.js`, `backend/controllers/proposalController.js`, and `backend/middleware/errorHandler.js`.
   - Supported by `node backend/utils/apiTest.js` verifying proposal submission (`201`), duplicate proposal rejection (`409`), accepting a proposal marking the project `Assigned`, and automatic rejection of competing pending proposals (30/30 passed).
 - **Screenshot / Evidence:**
-  - _[Save your screenshot of the Code0 panel showing task `0e88d874` to `docs/screenshots/code0-activity-4.png` and link it here.]_
+  ![CodeZero Activity 4 - Proposal Workflow and Duplicate Prevention](docs/screenshots/code0-activity-4.jpg)
 
 ---
 
