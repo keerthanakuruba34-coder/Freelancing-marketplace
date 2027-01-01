@@ -75,23 +75,29 @@
 
 ---
 
-## Activity 4: Proposal Workflow & Duplicate Prevention *(Add Genuine Session)*
+## Activity 4: Proposal Lifecycle & Duplicate Prevention Architecture
 
-- **Development Task:** _[e.g., Preventing duplicate proposals and auto-assigning projects on accept]_
+- **Development Task:** Expanding the backend documentation plan to cover freelancer proposal submission, client acceptance/rejection transitions, and database-enforced duplicate prevention (Code0 task ID: `0e88d874`, workspace: `Freelancing Marketplace`, run stats: `20s · 4.8k tokens · 4 tools`, provider/agent: Copilot / Code-Zero).
 - **Prompt Given to Code0:**
-  > _[Paste the exact prompt you gave to Code0 here]_
+  > `SkillConnect backend API architecture: auth, projects, search, and proposals` *(exact follow-up prompt text can be pasted here if you want the verbatim input archived).*
 - **Code0 Assistance Received:**
-  - _[Summarize the actual suggestions or generated code received]_
+  - Extended the pending documentation-only plan to include the proposal lifecycle: freelancer-only submission on open, unflagged projects; client-owned review and status updates; accepting a proposal assigning the project and rejecting competing pending proposals.
+  - Highlighted the unique `{ projectId, freelancerId }` MongoDB compound index enforcing one proposal per freelancer/project and returning duplicate-key errors as HTTP `409`.
+  - Recommended summarizing related integration-test coverage alongside the modular-monolith target structure and keeping payments, messaging, service extraction, and auth storage redesign out of scope.
+  - Recorded 1 tracked plan task awaiting approval:
+    - `[ ] Document auth, project and proposal workflows [Freelancing Marketplace] (0e88d874)`
 - **Changes Made After Reviewing Output:**
-  - _[List the specific changes made after review]_
+  - Cross-checked proposal submission rules against this `SkillConnect` checkout: Code0 referenced "open, unflagged projects," whereas this repository's `Project` schema (`backend/models/Project.js`) does not have a flagged boolean—`backend/controllers/proposalController.js` gates submissions strictly on `project.status === 'Open'` and checks for existing proposals.
+  - Verified that duplicate prevention is doubly enforced via the pre-insert `Proposal.findOne(...)` check (`409 Conflict`), the unique `{ projectId: 1, freelancerId: 1 }` index in `backend/models/Proposal.js`, and MongoDB `11000` error mapping to HTTP `409` in `backend/middleware/errorHandler.js`.
 - **Testing Performed:**
-  - _[Describe duplicate submission and accept/reject test results]_
+  - Manual verification against `backend/models/Proposal.js`, `backend/controllers/proposalController.js`, and `backend/middleware/errorHandler.js`.
+  - Supported by `node backend/utils/apiTest.js` verifying proposal submission (`201`), duplicate proposal rejection (`409`), accepting a proposal marking the project `Assigned`, and automatic rejection of competing pending proposals (30/30 passed).
 - **Screenshot / Evidence:**
-  - _[Attach screenshot path]_
+  - _[Save your screenshot of the Code0 panel showing task `0e88d874` to `docs/screenshots/code0-activity-4.png` and link it here.]_
 
 ---
 
-## Activity 5: Responsive React UI & Debugging
+## Activity 5: Responsive React UI & Debugging *(Add Genuine Session)*
 
 - **Development Task:** _[e.g., Creating reusable dashboard components or resolving an integration bug]_
 - **Prompt Given to Code0:**
