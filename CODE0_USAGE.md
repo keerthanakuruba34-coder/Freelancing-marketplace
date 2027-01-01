@@ -53,23 +53,29 @@
 
 ---
 
-## Activity 3: Project CRUD, Search & Filtering Logic *(Add Genuine Session)*
+## Activity 3: Project CRUD, Ownership Gates & Search/Filtering Architecture
 
-- **Development Task:** _[e.g., Building MongoDB query filters for skills, categories, and budget ranges]_
+- **Development Task:** Extending the documentation plan to cover project CRUD operations, client ownership/role authorization, visibility rules, and search/filtering behavior (Code0 task ID: `8945e798`, workspace: `Freelancing Marketplace`, run stats: `17s · 1.8k tokens · 1 tool`, provider/agent: Copilot / Code-Zero).
 - **Prompt Given to Code0:**
-  > _[Paste the exact prompt you gave to Code0 here]_
+  > `SkillConnect backend API architecture: authentication, project CRUD, and discovery` *(exact follow-up prompt text can be pasted here if you want the verbatim input archived).*
 - **Code0 Assistance Received:**
-  - _[Summarize the actual suggestions or generated code received]_
+  - Refined the pending documentation-only plan to cover project CRUD endpoints, client ownership and role gates, proposal interactions, and project visibility rules across public, client, and freelancer views.
+  - Listed search/filter criteria to document: text, category, skill, minimum/maximum budget, status, and `mine`.
+  - Preserved the modular-monolith target layout and incremental migration guidance, keeping payments, messaging, service extraction, and auth storage redesign out of scope (no application files edited).
+  - Recorded 1 tracked plan task awaiting approval:
+    - `[ ] Document auth, project CRUD, and search architecture [Freelancing Marketplace] (8945e798)`
 - **Changes Made After Reviewing Output:**
-  - _[List the specific adjustments, regex escaping, or pagination improvements you made]_
+  - Cross-checked filter parameters against this `SkillConnect` checkout: Code0 listed `mine` alongside query filters, whereas this repository exposes client-owned projects via a dedicated protected route `GET /api/projects/mine` (`backend/routes/projectRoutes.js`), and `GET /api/projects` handles `search`, `category`, `skills`, `minBudget`, `maxBudget`, `status`, `sort`, `page`, and `limit` (`backend/controllers/projectController.js`).
+  - Confirmed `PUT /api/projects/:id` enforces owner-only edits while `DELETE /api/projects/:id` and `PATCH /api/projects/:id/status` permit owner or admin, with cascading deletes of proposals and reviews.
 - **Testing Performed:**
-  - _[Describe test queries executed]_
+  - Manual comparison against `backend/routes/projectRoutes.js` and `backend/controllers/projectController.js`.
+  - Supported by the existing automated API suite (`node backend/utils/apiTest.js`) verifying project creation, owner updates, search/filter matching, empty search results, invalid ObjectId `400` handling, and cascading deletion (30/30 passed).
 - **Screenshot / Evidence:**
-  - _[Attach screenshot path]_
+  - _[Save your screenshot of the Code0 panel showing task `8945e798` to `docs/screenshots/code0-activity-3.png` and link it here.]_
 
 ---
 
-## Activity 4: Proposal Workflow & Duplicate Prevention
+## Activity 4: Proposal Workflow & Duplicate Prevention *(Add Genuine Session)*
 
 - **Development Task:** _[e.g., Preventing duplicate proposals and auto-assigning projects on accept]_
 - **Prompt Given to Code0:**
