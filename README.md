@@ -2,6 +2,10 @@
 
 A complete, full-stack **MERN** freelancing marketplace web application connecting clients who need projects completed with skilled independent freelancers.
 
+**Live Demo:** [https://freelancing-marketplace-2wyd.vercel.app](https://freelancing-marketplace-2wyd.vercel.app)  
+**GitHub Repository:** [https://github.com/keerthanakuruba34-coder/Freelancing-marketplace](https://github.com/keerthanakuruba34-coder/Freelancing-marketplace)  
+**Deployment:** Vercel Services (Vite frontend + Express serverless API) backed by **MongoDB Atlas**
+
 ---
 
 ## 1. Project Overview
@@ -91,9 +95,10 @@ SkillConnect/
 │   ├── screenshots/     # Application screenshots
 │   └── TESTING.md       # Test cases & verification report
 ├── .gitignore
-├── CODE0_USAGE.md       # Template for documenting genuine Code0 AI usage
+├── CODE0_USAGE.md       # Documentation of 5 genuine Code0 AI planning sessions
 ├── package.json         # Convenience root scripts
-└── README.md
+├── README.md
+└── vercel.json          # Vercel Services multi-service config (backend + frontend)
 ```
 
 ## 8. MongoDB Database Design
