@@ -65,13 +65,27 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// Ensure MongoDB is connected on serverless invocations (reuses cached connection)
+async function ensureDatabase(_req, res, next) {
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    console.error('[API] Database connection failed:', err.message);
+    return res.status(500).json({
+      success: false,
+      message: 'Database connection failed. Please verify MONGODB_URI.',
+    });
+  }
+}
+
 // Mount REST API routes
-app.use('/api/auth', authLimiter, authRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/projects', projectRoutes);
-app.use('/api/proposals', proposalRoutes);
-app.use('/api/reviews', reviewRoutes);
-app.use('/api/admin', adminRoutes);
+app.use('/api/auth', ensureDatabase, authLimiter, authRoutes);
+app.use('/api/users', ensureDatabase, userRoutes);
+app.use('/api/projects', ensureDatabase, projectRoutes);
+app.use('/api/proposals', ensureDatabase, proposalRoutes);
+app.use('/api/reviews', ensureDatabase, reviewRoutes);
+app.use('/api/admin', ensureDatabase, adminRoutes);
 
 // 404 & centralized error handling
 app.use(notFoundHandler);
